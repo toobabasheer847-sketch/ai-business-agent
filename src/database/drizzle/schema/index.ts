@@ -31,3 +31,4 @@ export * from './omnichannel.schema';
 export * from './customer-retention.schema';
 export * from './revenue-growth.schema';
 export * from './client-delivery.schema';
+export * from './client-portal.schema';

@@ -28,6 +28,7 @@ import { CustomerFacingModule } from './modules/customer-facing/customer-facing.
 import { CustomerRetentionModule } from './modules/customer-retention/customer-retention.module';
 import { RevenueGrowthModule } from './modules/revenue-growth/revenue-growth.module';
 import { ClientDeliveryModule } from './modules/client-delivery/client-delivery.module';
+import { ClientPortalModule } from './modules/client-portal/client-portal.module';
 import { GmailConfigurationModule } from './modules/gmail-configuration/gmail-configuration.module';
 import { KnowledgebaseModule } from './modules/knowledgebase/knowledgebase.module';
 import { LeadModule } from './modules/lead/lead.module';
@@ -67,6 +68,7 @@ import { TwilioWebhooksModule } from './webhooks/twilio/twilio-webhooks.module';
     CustomerRetentionModule,
     RevenueGrowthModule,
     ClientDeliveryModule,
+    ClientPortalModule,
     AnalyticsModule,
     MessageModule,
     CommunicationHubModule,

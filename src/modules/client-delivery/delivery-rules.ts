@@ -737,7 +737,7 @@ export function deliveryExceptions(companyId: string, risks: DeliveryRisk[]) {
   return risks.flatMap((risk) => {
     const category = EXCEPTION_CATEGORY[risk.category];
     if (!category || risk.severity === 'insufficient_data') return [];
-    const severity =
+    const severity: 'critical' | 'high' | 'medium' | 'low' =
       risk.severity === 'critical'
         ? 'critical'
         : risk.severity === 'high'

@@ -769,6 +769,38 @@ export class ClientDeliveryService implements OnModuleInit {
     });
   }
 
+  async recordExternalScope(
+    tenantId: string,
+    actorUserId: string | null,
+    deliveryId: string,
+    companyId: string,
+    description: string,
+  ) {
+    const row = await this.require(tenantId, deliveryId);
+    if (row.delivery.companyId !== companyId) {
+      throw new NotFoundException('Delivery was not found.');
+    }
+    if (MONEY.test(description)) {
+      throw new BadRequestException(
+        'A scope note cannot include a price, discount, or percent.',
+      );
+    }
+    return this.records.insertScope({
+      tenantId,
+      deliveryId,
+      companyId,
+      proposalId: row.delivery.proposalId,
+      description: description.trim().slice(0, 800),
+      origin: 'client',
+      evidence:
+        'Submitted from the client portal. The proposal was not changed.',
+      impactNote:
+        'No price, date, or contractual scope was applied. Internal review is required.',
+      status: 'draft',
+      ownerId: actorUserId,
+    });
+  }
+
   async submitScope(actor: Actor, deliveryId: string, changeId: string) {
     const change = await this.requireScope(
       actor.tenantId,

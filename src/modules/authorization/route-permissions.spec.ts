@@ -28,6 +28,22 @@ const PUBLIC_HANDLERS = new Set([
   'SmsStatusWebhookController.handleStatus',
   'WhatsAppWebhookController.verify',
   'WhatsAppWebhookController.receive',
+  'PortalAccessController.accept',
+  'PortalController.me',
+  'PortalController.logout',
+  'PortalController.dashboard',
+  'PortalController.deliveries',
+  'PortalController.delivery',
+  'PortalController.actions',
+  'PortalController.respond',
+  'PortalController.upload',
+  'PortalController.files',
+  'PortalController.file',
+  'PortalController.feedback',
+  'PortalController.createRequest',
+  'PortalController.requests',
+  'PortalController.updates',
+  'PortalController.assistant',
 ]);
 
 function controllerFiles(dir: string): string[] {

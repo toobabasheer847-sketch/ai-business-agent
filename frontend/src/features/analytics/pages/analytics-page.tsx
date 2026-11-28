@@ -220,6 +220,13 @@ export function AnalyticsPage() {
           <a className="text-sm underline" href="/client-delivery">Open client delivery</a>
         </CardContent>
       </Card> : null}
+      {fullAnalytics ? <Card>
+        <CardHeader><CardTitle>Client portal</CardTitle></CardHeader>
+        <CardContent className="space-y-2 text-sm">
+          <p>Portal counts come from stored invitations, sessions, and client actions. No satisfaction or adoption rate is calculated here.</p>
+          <a className="text-sm underline" href="/client-portal">Open client portal</a>
+        </CardContent>
+      </Card> : null}
     </div>
   )
 }

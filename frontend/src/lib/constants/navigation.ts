@@ -90,6 +90,15 @@ export const mainNav: NavItem[] = [
     permissions: ['analytics.view'],
   },
   {
+    title: 'Client portal',
+    href: '/client-portal',
+    icon: UserRound,
+    module: 'client-portal',
+    available: true,
+    description: 'Invite clients and publish delivery information',
+    permissions: ['analytics.view'],
+  },
+  {
     title: 'AI Monitoring',
     href: '/ai-monitoring',
     icon: Activity,

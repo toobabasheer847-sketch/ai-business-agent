@@ -73,6 +73,15 @@ export const TRIGGER_TYPES = [
   'delivery_scope_approved',
   'delivery_scope_rejected',
   'delivery_completed',
+  'portal_client_invited',
+  'portal_client_activated',
+  'portal_request_created',
+  'portal_file_submitted',
+  'portal_feedback_submitted',
+  'portal_review_completed',
+  'portal_input_overdue',
+  'portal_scope_submitted',
+  'portal_update_published',
 ] as const;
 
 export const ACTION_TYPES = [
