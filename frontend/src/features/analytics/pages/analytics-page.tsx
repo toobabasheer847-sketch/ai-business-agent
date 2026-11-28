@@ -213,6 +213,13 @@ export function AnalyticsPage() {
           <a className="text-sm underline" href="/growth-opportunities">Open growth opportunities</a>
         </CardContent>
       </Card> : null}
+      {fullAnalytics ? <Card>
+        <CardHeader><CardTitle>Client delivery</CardTitle></CardHeader>
+        <CardContent className="space-y-2 text-sm">
+          <p>Delivery counts come from stored onboarding and milestone records. Proposal price is not revenue, and no satisfaction score is calculated here.</p>
+          <a className="text-sm underline" href="/client-delivery">Open client delivery</a>
+        </CardContent>
+      </Card> : null}
     </div>
   )
 }

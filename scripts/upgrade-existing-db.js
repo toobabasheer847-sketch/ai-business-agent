@@ -511,6 +511,20 @@ async function main() {
     );
     console.log('Applied 0014_revenue_growth.sql');
 
+    await applySqlFile(
+      client,
+      path.join(
+        __dirname,
+        '..',
+        'src',
+        'database',
+        'drizzle',
+        'migrations',
+        '0015_client_delivery.sql',
+      ),
+    );
+    console.log('Applied 0015_client_delivery.sql');
+
     await client.query(`CREATE SCHEMA IF NOT EXISTS drizzle`);
     await client.query(`
       CREATE TABLE IF NOT EXISTS drizzle.__drizzle_migrations (

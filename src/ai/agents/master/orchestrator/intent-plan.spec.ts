@@ -40,6 +40,8 @@ describe('intent planning', () => {
     expect(detectIntents('Which employees have overdue tasks?').intents).toEqual(['team.analyze']);
     expect(detectIntents('Who has the most pending tasks?').intents).toEqual(['team.analyze']);
     expect(detectIntents('Which projects are delayed?').intents).toEqual(['team.analyze']);
+    expect(detectIntents('Which client deliveries are delayed?').intents).toEqual(['delivery.read']);
+    expect(detectIntents('What unresolved scope changes are waiting?').intents).toEqual(['delivery.read']);
     expect(shouldOrchestrate('Show me my team overview.')).toBe(true);
     const team = detectIntents('Which employees have overdue tasks?').operations[0];
     expect(team.selectedAgent).toBe('team');

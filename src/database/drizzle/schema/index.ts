@@ -30,3 +30,4 @@ export * from './customer-facing.schema';
 export * from './omnichannel.schema';
 export * from './customer-retention.schema';
 export * from './revenue-growth.schema';
+export * from './client-delivery.schema';

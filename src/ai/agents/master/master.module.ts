@@ -6,6 +6,7 @@ import { ConversationModule } from '../../../modules/conversation/conversation.m
 import { AnalyticsModule } from '../../../modules/analytics/analytics.module.js';
 import { BusinessIntelligenceModule } from '../../../modules/business-intelligence/business-intelligence.module';
 import { ContinuousImprovementModule } from '../../../modules/continuous-improvement/continuous-improvement.module';
+import { ClientDeliveryModule } from '../../../modules/client-delivery/client-delivery.module';
 import { StrategicDecisionModule } from '../../../modules/strategic-decisions/strategic-decision.module';
 import { DashboardModule } from '../../../modules/dashboard/dashboard.module.js';
 import { LeadModule } from '../../../modules/lead/lead.module.js';
@@ -32,6 +33,7 @@ import { MasterOrchestratorService } from './orchestrator/orchestrator.service.j
     BusinessIntelligenceModule,
     StrategicDecisionModule,
     ContinuousImprovementModule,
+    ClientDeliveryModule,
     LeadModule,
     MasterSettingsModule,
     ProposalModule,

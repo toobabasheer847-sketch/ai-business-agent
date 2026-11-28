@@ -20,6 +20,7 @@ import {
   Sparkles,
   Target,
   TrendingUp,
+  FolderKanban,
   Users,
   BriefcaseBusiness,
   BookOpen,
@@ -77,6 +78,15 @@ export const mainNav: NavItem[] = [
     module: 'revenue-growth',
     available: true,
     description: 'Evidence-backed follow-ups from leads, proposals, and messages',
+    permissions: ['analytics.view'],
+  },
+  {
+    title: 'Client delivery',
+    href: '/client-delivery',
+    icon: FolderKanban,
+    module: 'client-delivery',
+    available: true,
+    description: 'Onboarding and delivery records for accepted proposals',
     permissions: ['analytics.view'],
   },
   {

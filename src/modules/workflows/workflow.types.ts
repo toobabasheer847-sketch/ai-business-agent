@@ -61,6 +61,18 @@ export const TRIGGER_TYPES = [
   'growth_plan_created',
   'growth_action_completed',
   'growth_status_changed',
+  'delivery_created',
+  'delivery_onboarding_started',
+  'delivery_kickoff_completed',
+  'delivery_milestone_created',
+  'delivery_milestone_completed',
+  'delivery_milestone_overdue',
+  'delivery_blocked',
+  'delivery_client_input_required',
+  'delivery_scope_submitted',
+  'delivery_scope_approved',
+  'delivery_scope_rejected',
+  'delivery_completed',
 ] as const;
 
 export const ACTION_TYPES = [

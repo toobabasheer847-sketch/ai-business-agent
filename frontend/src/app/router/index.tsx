@@ -9,6 +9,7 @@ import { RegisterPage } from '@/features/auth/pages/register-page'
 import { AnalyticsPage } from '@/features/analytics/pages/analytics-page'
 import { CustomerRetentionPage } from '@/features/customer-retention/pages/customer-retention-page'
 import { GrowthOpportunitiesPage } from '@/features/revenue-growth/pages/growth-opportunities-page'
+import { ClientDeliveryPage } from '@/features/client-delivery/pages/client-delivery-page'
 import { AiMonitoringPage } from '@/features/ai-monitoring/pages/ai-monitoring-page'
 import { ApprovalsPage } from '@/features/approvals/pages/approvals-page'
 import { ExceptionsPage } from '@/features/exceptions/pages/exceptions-page'
@@ -56,6 +57,7 @@ export function AppRouter() {
           <Route path="/analytics" element={<AnalyticsPage />} />
           <Route path="/customer-retention" element={<Permit permissions={[Permission.AnalyticsView]}><CustomerRetentionPage /></Permit>} />
           <Route path="/growth-opportunities" element={<Permit permissions={[Permission.AnalyticsView]}><GrowthOpportunitiesPage /></Permit>} />
+          <Route path="/client-delivery" element={<Permit permissions={[Permission.AnalyticsView]}><ClientDeliveryPage /></Permit>} />
           <Route path="/ai-monitoring" element={<Permit permissions={[Permission.AuditView, Permission.AssistantUse]}><AiMonitoringPage /></Permit>} />
           <Route path="/exceptions" element={<Permit permissions={[Permission.AuditView]}><ExceptionsPage /></Permit>} />
           <Route path="/workflows" element={<Permit permissions={[Permission.WorkflowManage]}><WorkflowsPage /></Permit>} />

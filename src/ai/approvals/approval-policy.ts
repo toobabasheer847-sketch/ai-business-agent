@@ -54,6 +54,14 @@ const ALWAYS: Record<string, Omit<ApprovalPolicy, 'actionType' | 'required'> & {
     permission: Permission.CommunicationView,
     editableFields: [],
   },
+  'delivery.scope_change': {
+    required: true,
+    riskLevel: 'high',
+    reason:
+      'A scope change can alter what was accepted. Approval records the decision and does not edit the proposal, the price, or a delivery date.',
+    permission: Permission.AnalyticsView,
+    editableFields: [],
+  },
   'call.initiate': {
     required: true,
     riskLevel: 'high',
@@ -87,6 +95,7 @@ const NO_APPROVAL = new Set([
   'dashboard.read',
   'knowledge.answer',
   'email.draft',
+  'delivery.read',
 ]);
 
 export function parseExtraApprovalActions(raw: string | undefined | null): string[] {

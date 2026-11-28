@@ -63,6 +63,7 @@ export const ALLOWED_ACTIONS = [
   'business.intelligence',
   'strategic.decision',
   'improvement.review',
+  'delivery.read',
 ] as const;
 
 export type OrchestrationAction = (typeof ALLOWED_ACTIONS)[number];
@@ -101,6 +102,7 @@ const ACTION_AGENT: Record<OrchestrationAction, OrchestrationAgent> = {
   'business.intelligence': 'analytics',
   'strategic.decision': 'analytics',
   'improvement.review': 'analytics',
+  'delivery.read': 'analytics',
 };
 
 const READ_ACTIONS = new Set<OrchestrationAction>([
@@ -119,6 +121,7 @@ const READ_ACTIONS = new Set<OrchestrationAction>([
   'business.intelligence',
   'strategic.decision',
   'improvement.review',
+  'delivery.read',
 ]);
 
 const SENSITIVE_ACTIONS = new Set<OrchestrationAction>([
@@ -215,6 +218,13 @@ export function validateModelIntentPayload(
   return { ok: true, intents };
 }
 
+export function isDeliveryQuestion(message: string): boolean {
+  const text = message.trim().toLowerCase();
+  return /\b(?:client deliver(?:y|ies)|onboarding checklist|scope changes?|awaiting client feedback|milestones? are at risk|before completing this delivery|weekly client progress)\b/.test(
+    text,
+  );
+}
+
 export function detectIntents(message: string): DetectionResult {
   const text = message.trim();
   const companyName = extractCompanyName(text);
@@ -248,6 +258,7 @@ export function detectIntents(message: string): DetectionResult {
   const wantsAnalytics = isAnalyticsQuestion(text);
   const wantsBusinessIntelligence = isBusinessIntelligenceQuestion(text);
   const wantsTeam = isTeamQuestion(text) && !wantsAnalytics;
+  const wantsDelivery = isDeliveryQuestion(text) && !wantsTeam;
   const wantsOverdue =
     /\boverdue\b/i.test(text) &&
     /\btasks?\b/i.test(text) &&
@@ -290,6 +301,7 @@ export function detectIntents(message: string): DetectionResult {
     if (wantsDashboard) push('dashboard.read');
     if (wantsDelete) push('record.delete');
     if (wantsTeam) push('team.analyze');
+    if (wantsDelivery) push('delivery.read');
     if (wantsAnalytics) {
       for (const action of analyticsActions(text)) push(action);
     }
