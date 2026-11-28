@@ -42,6 +42,7 @@ import { KnowledgebasesPage } from '@/features/knowledgebases/pages/knowledgebas
 import { UsersPage } from '@/features/users/pages/users-page'
 import { TasksPage } from '@/features/tasks/pages/tasks-page'
 import { TaskAnalyticsPage } from '@/features/tasks/pages/task-analytics-page'
+import { MarketingPage } from '@/features/marketing/pages/marketing-page'
 
 export function AppRouter() {
   return (
@@ -96,7 +97,7 @@ export function AppRouter() {
       <Route path="/p/:token" element={<PublicProposalPage />} />
       <Route path="/chat/:publicKey" element={<PublicCustomerChatPage />} />
 
-      <Route path="/" element={<Navigate to="/dashboard" replace />} />
+      <Route path="/" element={<MarketingPage />} />
       <Route path="*" element={<Navigate to="/dashboard" replace />} />
     </Routes>
   )

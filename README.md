@@ -95,6 +95,8 @@ npm run dev
 
 Frontend talks to `VITE_API_URL` (see `frontend/.env.example`, default `http://localhost:3000/api`).
 
+`/` is the public landing page for AI Business Agent. Get started uses the existing registration flow, which creates a tenant and an admin user. There is no separate demo form, and no production domain is hardcoded.
+
 ## AI Assistant & security architecture
 
 - Chat is persisted: `POST /api/ai/chat` creates/reuses assistant conversations and messages (Phase 8).
