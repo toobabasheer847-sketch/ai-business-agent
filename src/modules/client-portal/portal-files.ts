@@ -110,9 +110,7 @@ export function resolvePortalPath(root: string, storageKey: string) {
 
 @Injectable()
 export class PortalFileStore {
-  constructor(
-    private readonly root = path.join(process.cwd(), 'storage', 'portal'),
-  ) {}
+  private readonly root = path.join(process.cwd(), 'storage', 'portal');
 
   async save(storageKey: string, buffer: Buffer) {
     const full = resolvePortalPath(this.root, storageKey);

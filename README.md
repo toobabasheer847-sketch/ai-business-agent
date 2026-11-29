@@ -76,6 +76,8 @@ npm install
 npm run start:dev
 ```
 
+`npm run start:dev` is the development command. It starts Nest in watch mode and sets a 4GB heap for that process. `npm run start:prod` is unchanged and does not raise the heap.
+
 Production:
 
 ```bash
